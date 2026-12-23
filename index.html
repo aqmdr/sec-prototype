@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Student Easy Connect (SEC) Interactive Mobile Prototype</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="flex flex-col items-center justify-center outer-pad p-4">
+
+  <!-- Desktop context bar -->
+  <div class="desktop-hint mb-3 flex items-center gap-3 text-xs text-slate-600">
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 font-medium shadow-sm border border-slate-200">
+      <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+      SEC Interactive Prototype (Omnitech · OCC 1)
+    </span>
+    <span class="hidden sm:inline text-slate-500">Click through all 5 modules &amp; bottom tabs</span>
+  </div>
+
+  <!-- Android Phone Frame -->
+  <div class="phone-shell" id="phone-shell">
+
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between bg-[#1e3a8a] px-6 py-2 text-[11px] font-semibold text-white/95 shrink-0" id="status-bar">
+      <span id="clock-text">08:50</span>
+      <div class="flex items-center gap-2">
+        <span id="status-network-pill" class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px]">
+          <i data-lucide="wifi" class="h-3 w-3"></i> Online
+        </span>
+        <i data-lucide="battery-charging" class="h-3.5 w-3.5"></i>
+      </div>
+    </div>
+
+    <!-- 10-Min Pre-Class Reminder Overlay (TC-04) -->
+    <div id="reminder-banner" class="hidden absolute top-10 left-3 right-3 z-50 rounded-2xl bg-slate-900/95 p-3.5 text-white shadow-2xl border border-white/10 animate-slide-down">
+      <div class="flex items-start gap-3">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+          <i data-lucide="bell-ring" class="h-4.5 w-4.5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-amber-300">Starts in 10 minutes</p>
+            <button type="button" id="btn-dismiss-reminder" class="text-white/60 hover:text-white p-0.5" aria-label="Dismiss reminder">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <p class="text-sm font-bold leading-snug truncate">WIA2006 · Systems Analysis and Design</p>
+          <p class="text-xs text-slate-300 mt-0.5">04:00 PM · DK1 · OCC 1</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="hidden fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap rounded-full bg-slate-900 px-4 py-2 text-xs font-medium text-white shadow-xl"></div>
+
+    <!-- Main Dynamic Screen Container -->
+    <div id="screen-root" class="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#f8fafc]"></div>
+
+    <!-- Bottom Navigation Bar (4 Sectors — TC-10) -->
+    <nav id="bottom-nav" class="hidden shrink-0 border-t border-slate-200 bg-white px-2 pb-3 pt-2 grid grid-cols-4 gap-1 z-30">
+      <button type="button" data-tab="timetable" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition-colors">
+        <i data-lucide="calendar-days" class="h-5 w-5"></i>
+        <span>Timetable</span>
+      </button>
+      <button type="button" data-tab="subject" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition-colors">
+        <i data-lucide="book-open" class="h-5 w-5"></i>
+        <span>Subject</span>
+      </button>
+      <button type="button" data-tab="groups" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition-colors">
+        <i data-lucide="message-square" class="h-5 w-5"></i>
+        <span>Groups</span>
+      </button>
+      <button type="button" data-tab="meet" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition-colors">
+        <i data-lucide="video" class="h-5 w-5"></i>
+        <span>Meet</span>
+      </button>
+    </nav>
+
+    <!-- Reusable Modal Container -->
+    <div id="modal-backdrop" class="hidden absolute inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-900/50 p-3 backdrop-blur-[1px]">
+      <div id="modal-content" class="w-full max-w-[360px] rounded-2xl bg-white p-5 shadow-2xl animate-fade-in max-h-[82%] overflow-y-auto no-scrollbar"></div>
+    </div>
+
+  </div>
+
+    <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

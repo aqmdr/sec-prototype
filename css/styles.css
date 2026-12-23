@@ -1,0 +1,92 @@
+* { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+html, body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #e0e7ff 0%, #f1f5f9 45%, #e2e8f0 100%);
+  color: #0f172a;
+}
+.phone-shell {
+  width: 100%;
+  max-width: 400px;
+  height: 820px;
+  max-height: calc(100vh - 32px);
+  background: #f8fafc;
+  border-radius: 36px;
+  border: 8px solid #0f172a;
+  box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255,255,255,0.6) inset;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+@media (max-width: 520px) {
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #1e3a8a;
+  }
+  .outer-pad {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .phone-shell {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    background: #f8fafc;
+  }
+  /* Hide fake mock status bar on real mobile phones */
+  #status-bar {
+    display: none !important;
+  }
+  /* Keep top blue header flush with the real status bar / notch */
+  #screen-root header {
+    padding-top: calc(0.875rem + env(safe-area-inset-top)) !important;
+  }
+  #reminder-banner {
+    top: calc(0.75rem + env(safe-area-inset-top)) !important;
+  }
+  /* Pin bottom 4-tab bar cleanly to bottom edge */
+  #bottom-nav {
+    flex-shrink: 0;
+    padding-top: 0.5rem !important;
+    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom)) !important;
+    background: #ffffff;
+  }
+  input, textarea {
+    font-size: 16px !important;
+  }
+  .desktop-hint {
+    display: none !important;
+  }
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@keyframes slideDown {
+  from { transform: translateY(-110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-slide-down { animation: slideDown 0.25s ease-out forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+@keyframes pinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.pin-highlight { animation: pinPulse 1.1s ease-out 2; outline: 2px solid #f59e0b; outline-offset: 2px; }
