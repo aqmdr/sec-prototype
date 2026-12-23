@@ -250,12 +250,12 @@ function renderSubjects() {
               </div>
             `).join('')}
           </div>
-          <form id="subject-post-form" class="shrink-0 border-t border-slate-200 bg-white p-2.5 flex items-center gap-2">
-            <button type="button" id="btn-subject-attach" class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-blue-50 hover:text-[#1e3a8a] transition" aria-label="Upload file or share link">
+          <form id="subject-post-form" class="shrink-0 w-full overflow-hidden border-t border-slate-200 bg-white p-2.5 flex items-center gap-2">
+            <button type="button" id="btn-subject-attach" class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-600 hover:bg-blue-50 hover:text-[#1e3a8a] transition" aria-label="Upload file or share link">
               <i data-lucide="paperclip" class="h-4 w-4"></i>
             </button>
-            <input id="subject-post-input" type="text" placeholder="Message ${sub.code} · ${sub.occ} chat..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 focus:bg-white" />
-            <button type="submit" class="rounded-xl bg-[#1e3a8a] p-2 text-white hover:bg-blue-900" aria-label="Send message">
+            <input id="subject-post-input" type="text" placeholder="Message ${sub.code} · ${sub.occ}..." class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 focus:bg-white" />
+            <button type="submit" class="shrink-0 rounded-xl bg-[#1e3a8a] p-2.5 text-white hover:bg-blue-900" aria-label="Send message">
               <i data-lucide="send" class="h-4 w-4"></i>
             </button>
           </form>
@@ -403,12 +403,12 @@ function renderGroups() {
             </div>
           `).join('')}
         </div>
-        <form id="group-msg-form" class="shrink-0 border-t border-slate-200 bg-white p-2.5 flex items-center gap-2">
-          <button type="button" id="btn-attach-link" class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-blue-50 hover:text-[#1e3a8a] transition" aria-label="Attach file or link">
+        <form id="group-msg-form" class="shrink-0 w-full overflow-hidden border-t border-slate-200 bg-white p-2.5 flex items-center gap-2">
+          <button type="button" id="btn-attach-link" class="shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-600 hover:bg-blue-50 hover:text-[#1e3a8a] transition" aria-label="Attach file or link">
             <i data-lucide="paperclip" class="h-4 w-4"></i>
           </button>
-          <input id="group-msg-input" type="text" placeholder="Type a message..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 focus:bg-white" />
-          <button type="submit" class="rounded-xl bg-[#1e3a8a] p-2 text-white hover:bg-blue-900" aria-label="Send message">
+          <input id="group-msg-input" type="text" placeholder="Type a message..." class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-600 focus:bg-white" />
+          <button type="submit" class="shrink-0 rounded-xl bg-[#1e3a8a] p-2.5 text-white hover:bg-blue-900" aria-label="Send message">
             <i data-lucide="send" class="h-4 w-4"></i>
           </button>
         </form>
